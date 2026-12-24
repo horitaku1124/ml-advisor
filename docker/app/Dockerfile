@@ -1,4 +1,4 @@
-FROM gradle:jdk11
+FROM gradle:8.14-jdk17
 
 RUN mkdir -p /opt/sources
 RUN mkdir -p /opt/lib
@@ -11,9 +11,9 @@ RUN gradle build --info -x test
 RUN mv build/libs/ml-advisor-*-SNAPSHOT.jar /opt/lib/ml-advisor-latest.jar
 
 
-FROM openjdk:11.0-slim
+FROM eclipse-temurin:17-jre
 
-RUN rm /etc/localtime
+RUN rm -f /etc/localtime
 RUN ln -s /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 
 RUN mkdir /opt/lib/

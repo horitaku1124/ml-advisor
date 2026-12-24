@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import java.io.File
 import java.nio.file.Files
-import javax.annotation.PostConstruct
+import jakarta.annotation.PostConstruct
 
 @Controller
 class ProjectActionController(var projectDao: ProjectDao,
