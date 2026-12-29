@@ -64,7 +64,7 @@ class MorphologicalAnalysis {
       }
       return result.stream()
         .map { it.trim() }
-        .map { it.toLowerCase() }
+        .map { it.lowercase() }
         .filter{ it.isNotEmpty()}
         .map { minimizeNumber(it) }
         .toList()
