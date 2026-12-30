@@ -1,13 +1,14 @@
 package com.github.horitaku1124.blog_manager.util
 
 
+import kotlin.collections.arrayListOf
 import kotlin.math.ln
 
 class WordFrequent(var docs: List<List<String>>) {
   private val docSize = docs.size.toDouble()
-  private val docsIndexes: List<Map<String, Int>>
+  private val docsIndexes = arrayListOf<Map<String, Int>>()
+  private val allWordIndexes = hashMapOf<String, Int>()
   init {
-    docsIndexes = arrayListOf()
     for (doc in docs) {
       val docIndex = hashMapOf<String, Int>()
       for (word in doc) {
@@ -16,6 +17,11 @@ class WordFrequent(var docs: List<List<String>>) {
           docIndex[word] = count
         } else {
           docIndex[word] = 1
+        }
+        if(allWordIndexes.containsKey(word)) {
+          allWordIndexes[word] = allWordIndexes[word]!! + 1
+        } else {
+          allWordIndexes[word] = 1
         }
       }
       docsIndexes.add(docIndex)
@@ -88,5 +94,10 @@ class WordFrequent(var docs: List<List<String>>) {
       vecs[i] = score
     }
     return vecs
+  }
+
+  fun toAllFrequent(): List<Pair<String ,Int>> {
+    val list = allWordIndexes.toList().sortedByDescending { it.second }
+    return list
   }
 }
