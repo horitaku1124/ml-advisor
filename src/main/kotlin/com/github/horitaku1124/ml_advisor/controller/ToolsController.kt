@@ -1,5 +1,6 @@
 package com.github.horitaku1124.ml_advisor.controller
 
+import com.github.horitaku1124.blog_manager.util.IntBitCodec
 import com.github.horitaku1124.blog_manager.util.MorphologicalAnalysis
 import com.github.horitaku1124.ml_advisor.entities.SegmentationForm
 import com.github.horitaku1124.ml_advisor.entities.Test1Form
@@ -10,8 +11,6 @@ import org.springframework.stereotype.Controller
 import org.springframework.validation.annotation.Validated
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
-import java.io.ByteArrayOutputStream
-import java.nio.ByteBuffer
 
 @Controller
 class ToolsController(
@@ -122,18 +121,10 @@ class ToolsController(
     message += "バイト　"
     val parsedInput = janomeCommunicator.parseRequest(query)
     model["result_text"] = parsedInput
-    val encoded = arrayListOf<Int>()
-    val buffer = ByteBuffer.allocate(10000)
-    parsedInput.forEach { str ->
-      run {
-        val index = strToIndex[str] ?: 0
-        encoded.add(index)
-        buffer.putShort(index.toShort())
-      }
-    }
-    buffer.flip()
-    val bytes = ByteArray(buffer.remaining())
-    buffer.get(bytes)
+    val encoded = parsedInput.map { strToIndex[it] ?: 0 }
+    // 辞書の最大インデックスが収まる最小のビット数で変換する
+    val bitSize = IntBitCodec.requiredBitSize(maxOf(0, list.size - 1))
+    val bytes = IntBitCodec(bitSize).encode(encoded)
     message += "変換後："
     message += bytes.size
     message += "バイト"
